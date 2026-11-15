@@ -8,22 +8,25 @@ def matrixProduct(A, B) -> List[List[int]]:
     return [[A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
             [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]]
 
+# Forma recursiva de calcular G(n) usando la relación de recurrencia
 def fibGR(n, a = 1, b = 1) -> int:
     if n < 2:
         return n
     return a*fibGR(n - 1, a, b) + b*fibGR(n - 2, a, b)
 
+# Forma iterativa de calcular G(n) usando la relación de recurrencia
 def fibGI(n, a = 1, b = 1) -> int:
     if n < 2:
         return n
-    else:
-        i = 0  # G(0)
-        j = 1  # G(1)
-        for k in range(2, n + 1):
-            j = a * j + b * i
-            i = (j - b * i) / a
-        return int(j)
+    i = 0  # G(0)
+    j = 1  # G(1)
+    for _ in range(2, n + 1):
+        siguiente = a * j + b * i
+        i = j          # El antiguo j pasa a ser el nuevo i (G(n-1))
+        j = siguiente  # El nuevo valor pasa a ser j (G(n))  
+    return j
 
+# Forma de calcular G(n) usando la exponenciación de matrices
 def fibGM(n, a = 1, b = 1) -> List[List[int]]:
     A = [[0, b],[1, a]]
     if n == 0:
@@ -36,11 +39,17 @@ def fibGM(n, a = 1, b = 1) -> List[List[int]]:
     else:
         return matrixProduct(A, fibGM(n - 1, a, b))
 
+# Función para calcular la cantidad de dígitos de un número sin convertirlo a string
 def obtener_cantidad_digitos(val: int) -> int:
-    """Calcula la cantidad de dígitos de forma matemática sin convertir a string."""
     if val == 0:
         return 1
-    return math.floor(math.log10(abs(val))) + 1
+    val = abs(val)
+    d = int(val.bit_length() * math.log10(2)) + 1
+    while 10**d <= val:
+        d += 1
+    while d > 1 and 10**(d - 1) > val:
+        d -= 1
+    return d
 
 def main():
     parser = argparse.ArgumentParser(description="Calculadora optimizada de recurrencias G(n)")
