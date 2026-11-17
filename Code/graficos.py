@@ -109,7 +109,7 @@ plt.close()
 plt.figure(figsize=(8, 5))
 n_vals = iterativo['n']
 t_vals = iterativo['mediana_s']
-modelo_teorico = n_vals**2
+modelo_teorico = n_vals
 
 plt.plot(
     n_vals,
@@ -117,11 +117,11 @@ plt.plot(
     marker='o',
     color='purple',
     linestyle='-',
-    label='T(n) / n^2 (Iterativo)',
+    label='T(n) / n (Iterativo)',
 )
 plt.title('Actividad 7.4: Validación del Modelo Teórico (Iterativo)')
 plt.xlabel('n')
-plt.ylabel('Tiempo / n^2 (Debe tender a una constante)')
+plt.ylabel('Tiempo / n (Debe tender a una constante)')
 plt.legend()
 plt.tight_layout()
 plt.savefig(
