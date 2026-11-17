@@ -78,13 +78,43 @@ plt.loglog(
     linestyle='-',
     label='Matricial',
 )
+
+# Para el ajuste lineal en escala log-log, seleccionamos los datos a partir de n = 40469
+it_asymp = iterativo[iterativo['n'] >= 40469]  # los dos desde 40469 para mostrar sin ruido su complejidad
+mat_asymp = matricial[matricial['n'] >= 40469]  
+
+m_it, b_it = np.polyfit(
+    np.log10(it_asymp['n']), np.log10(it_asymp['mediana_s']), 1
+)  
+m_mat, b_mat = np.polyfit(
+    np.log10(mat_asymp['n']), np.log10(mat_asymp['mediana_s']), 1
+)  
+
+n_fit = np.logspace(np.log10(40469), np.log10(1250000), 100)  
+plt.loglog(
+    n_fit,
+    10 ** (m_it * np.log10(n_fit) + b_it),
+    '--',
+    color='navy',
+    label=f'Ajuste Iterativo (m = {m_it:.2f})',
+)  
+plt.loglog(
+    n_fit,
+    10 ** (m_mat * np.log10(n_fit) + b_mat),
+    '--',
+    color='darkgreen',
+    label=f'Ajuste Matricial (m = {m_mat:.2f})',
+)  
+
+print(f'Pendiente Iterativo: {m_it:.4f}')  
+print(f'Pendiente Matricial: {m_mat:.4f}')  
+
 plt.title('Actividad 7.2: Tiempo vs n (Iterativo y Matricial - Log-Log)')
 plt.xlabel('n (Escala Log)')
 plt.ylabel('Tiempo en segundos (Escala Log)')
 plt.legend()
 plt.tight_layout()
 guardar_figura_segura('grafico_2_iter_mat_loglog.png')
-
 # ==========================================
 # 3. Operaciones contadas vs. n para los tres algoritmos
 # ==========================================
@@ -115,12 +145,12 @@ plt.tight_layout()
 guardar_figura_segura('grafico_3_operaciones.png')
 
 # ==========================================
-# 4. Tiempo medido dividido por el modelo teórico
+# 4. Tiempo medido dividido por el modelo teórico de bits
 # ==========================================
 plt.figure(figsize=(8, 5))
 n_vals = iterativo['n']
 t_vals = iterativo['mediana_s']
-modelo_teorico = n_vals
+modelo_teorico = n_vals**2
 
 plt.plot(
     n_vals,
@@ -128,11 +158,11 @@ plt.plot(
     marker='o',
     color='purple',
     linestyle='-',
-    label='T(n) / n (Iterativo)',
+    label='T(n) / n^2 (Iterativo)',
 )
 plt.title('Actividad 7.4: Validación del Modelo Teórico (Iterativo)')
 plt.xlabel('n')
-plt.ylabel('Tiempo / n (Debe tender a una constante)')
+plt.ylabel('Tiempo / n^2 (Debe tender a una constante)')
 plt.legend()
 plt.tight_layout()
 guardar_figura_segura('grafico_4_validacion_modelo.png')
